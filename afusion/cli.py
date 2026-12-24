@@ -62,7 +62,7 @@ def main():
         if root_dir not in sys.path:
             sys.path.insert(0, root_dir)
 
-        app_path = os.path.join(root_dir, 'afusion/app.py')
+        app_path = os.path.join(current_dir, 'webui.py')
 
         streamlit_command = [
             'streamlit', 'run', app_path,

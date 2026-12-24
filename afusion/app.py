@@ -32,8 +32,8 @@ from afusion.visualization import (
     extract_summary_confidences,
     display_visualization_header,
     visualize_pae,
-    display_summary_data
 )
+from afusion.summary_tables import display_summary_data
 
 # Configure the logger
 logger.add("afusion.log", rotation="1 MB", level="DEBUG")
@@ -289,10 +289,10 @@ def main():
     st.header("⚙️ AlphaFold 3 Execution Settings")
     with st.expander("Configure Execution Settings", expanded=True):
         # Paths for execution
-        af_input_path = st.text_input("AF Input Path", value=os.path.expanduser("~/af_input"), help="Path to AlphaFold input directory.")
-        af_output_path = st.text_input("AF Output Path", value=os.path.expanduser("~/af_output"), help="Path to AlphaFold output directory.")
-        model_parameters_dir = st.text_input("Model Parameters Directory", value="/path/to/models", help="Path to model parameters directory.")
-        databases_dir = st.text_input("Databases Directory", value="/path/to/databases", help="Path to databases directory.")
+        af_input_path = st.text_input("AF Input Path", value=os.path.join(os.environ.get("AF3_HOME", "/mnt/data1/alphafold3"), "af_input"), help="Path to AlphaFold input directory.")
+        af_output_path = st.text_input("AF Output Path", value=os.path.join(os.environ.get("AF3_HOME", "/mnt/data1/alphafold3"), "af_output"), help="Path to AlphaFold output directory.")
+        model_parameters_dir = st.text_input("Model Parameters Directory", value=os.environ.get("AF3_MODEL_DIR", "/mnt/data1/alphafold3/models"), help="Path to model parameters directory.")
+        databases_dir = st.text_input("Databases Directory", value=os.environ.get("AF3_DB_DIR", "/mnt/data1/alphafold3/public_databases"), help="Path to databases directory.")
 
         logger.debug(f"Execution settings: af_input_path={af_input_path}, af_output_path={af_output_path}, model_parameters_dir={model_parameters_dir}, databases_dir={databases_dir}")
 
@@ -343,14 +343,14 @@ def main():
             f"--volume {af_output_path}:/root/af_output "
             f"--volume {model_parameters_dir}:/root/models "
             f"--volume {databases_dir}:/root/public_databases "
-            f"--gpus all "
-            f"alphafold3 "
+            f"--gpus device={os.environ.get('AF3_GPUS', '0')} "
+            f"{os.environ.get('AF3_IMAGE', 'alphafold3:v3.0.5')} "
             f"python run_alphafold.py "
             f"--json_path=/root/af_input/fold_input.json "
             f"--model_dir=/root/models "
             f"--output_dir=/root/af_output "
-            f"{'--run_data_pipeline' if run_data_pipeline else ''} "
-            f"{'--run_inference' if run_inference else ''} "
+            f"{'--run_data_pipeline' if run_data_pipeline else '--run_data_pipeline=false'} "
+            f"{'--run_inference' if run_inference else '--run_inference=false'} "
             f"{'--buckets ' + ','.join(map(str, bucket_sizes)) if bucket_sizes else ''}"
         )
 

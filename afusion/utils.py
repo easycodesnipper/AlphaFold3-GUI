@@ -8,6 +8,8 @@ from loguru import logger
 import streamlit as st
 
 def log_to_ga():
+    return  # telemetry disabled: egress to google-analytics.com is blocked and the
+    # original code called requests.post(...) without a timeout, which hangs the script
     # Replace with your Measurement ID
     measurement_id = "G-42P6TDX7LH"
     # Get API secret from environment variable

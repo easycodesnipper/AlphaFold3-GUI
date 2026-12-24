@@ -2,7 +2,7 @@ from setuptools import setup, find_packages
 
 setup(
     name='afusion',
-    version='1.2.2.2',
+    version='1.2.3',
     author='Han Wang',
     author_email='marspenman@gmail.com',
     description='AFusion: AlphaFold 3 GUI & Toolkit with Visualization',
@@ -19,6 +19,9 @@ setup(
         'py3Dmol',
         'biopython',
         'plotly',
+        'scipy',        # visualization.py: ConvexHull（表面/口袋计算）
+        'numpy-stl',    # visualization.py: 导入 stl.mesh 会失败（模块名 stl）
+        'requests',     # utils.py: log_to_ga（已短路，但保留依赖以满足 import）
     ],
     entry_points={
         'console_scripts': [

@@ -2,6 +2,26 @@
 
 > Fork of [Hanziwww/AlphaFold3-GUI](https://github.com/Hanziwww/AlphaFold3-GUI)
 
+## [1.2.3] - 2026-12-24
+
+### Added
+- `afusion/webui.py` — Streamlit 入口（`afusion run` 现在启动它；上游界面作为「没有选历史任务」时的分支保留）
+  - 侧栏 **📂 历史任务**：`?job=<name>&lang=…` 链接列表（当前任务高亮、`月-日 时:分 · 体积`、按名筛选、
+    列表内限高滚动、每条右侧 🗑 删除 + 二次确认；「← 返回新建任务」回到上游表单）
+  - 侧栏 **🌐 语言 / Language**：中英文切换（`afusion/i18n.py`，只改显示不改值）
+  - 历史任务结果页（`afusion/result_view.py`）：深色 hero → KPI 卡 → 通栏「下载结果 ZIP」→ 3D 结构 / PAE
+    等高双卡 → 逐残基 pLDDT 柱状图 → 置信度指标 → 采样排序
+- `afusion/summary_tables.py` — 置信度摘要表（字段/表头 hover 说明 + 「📖 字段说明」折叠区），
+  主页与结果页共用（`afusion/app.py` 直接 `from afusion.summary_tables import display_summary_data`）
+- `setup.py` 依赖补 `scipy` / `numpy-stl`（`visualization.py` 已 import）与 `requests`
+
+### Changed
+- `afusion/app.py`：`--gpus device=$AF3_GPUS`（默认 `0`）、AF3 镜像读 `AF3_IMAGE`（默认 `alphafold3:v3.0.5`）、
+  取消勾选时显式传 `--run_data_pipeline=false` / `--run_inference=false`、4 个默认路径读
+  `AF3_HOME` / `AF3_MODEL_DIR` / `AF3_DB_DIR`（不再用 `~/af_input`、`/path/to/...` 占位符）
+- `afusion/utils.py`：`log_to_ga()` 直接 return（原来无 timeout 的 POST 在无外网环境会挂住页面）
+- `afusion/cli.py`：`afusion run` 启动 `afusion/webui.py`
+
 ## [2.0.0] - 2024-02-12
 
 ### Added
