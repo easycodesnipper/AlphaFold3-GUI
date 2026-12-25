@@ -175,7 +175,9 @@ _SIDEBAR_CSS = (
     '.af-hist-h{display:flex;align-items:baseline;justify-content:space-between;font-size:14px;font-weight:700;'
     'color:var(--af-ink,#0f172a);margin:2px 0 8px}'
     '.st-key-hist_list{max-height:46vh;overflow-y:auto;padding-right:2px;scrollbar-width:thin}'
-    '[data-testid="stSidebar"] .st-key-hist_filter input{border-radius:9px;font-size:12px}'
+    '[data-testid="stSidebar"] .st-key-hist_filter input{border-radius:9px;font-size:12px;'
+    'background:var(--af-surface-2,#f7faff)!important;color:var(--af-ink,#0f172a)!important;'
+    'border-color:var(--af-line,#e5eaf3)!important}'
     '.af-hist{display:block;padding:8px 10px;border-radius:10px;border:1px solid var(--af-line,#e8eef7);'
     'text-decoration:none!important;color:var(--af-ink,#0f172a)!important;background:var(--af-surface,#fff);'
     'line-height:1.25;transition:border-color .15s ease,background .15s ease,transform .15s ease,box-shadow .15s ease}'
@@ -246,7 +248,7 @@ def history_sidebar(jobs: list[dict], current_name: str | None = None) -> None:
         # 「← 返回新建任务」放在历史任务上方（列表太长时不用滚到底），做成按钮样式
         if current_name:
             st.markdown(
-                f'<a class="af-back" href="{_href(**lang_q)}">'
+                f'<a class="af-back" href="{_href(**lang_q)}" target="_self">'
                 f'<span style="font-size:14px;line-height:1">←</span>'
                 f'<span>{L("New job", "返回新建任务")}</span></a>',
                 unsafe_allow_html=True)
@@ -323,10 +325,9 @@ def main() -> None:
         chosen_lang_code = LANG_CODE.get(st.session_state.get(LANG_KEY, LANG_ZH), 'zh')
         if st.query_params.get('lang') != chosen_lang_code:
             st.query_params['lang'] = chosen_lang_code
-        if cur is None:
-            # 主题切换（浅色/深色）——只影响新建任务页；结果页有自己一套视觉
-            st.markdown('##### 🎨 ' + L('Theme', '主题'))
-            main_view.theme_radio()
+        # 主题切换（浅色/深色）：新建任务页 + 结果页都生效
+        st.markdown('##### 🎨 ' + L('Theme', '主题'))
+        main_view.theme_radio()
     i18n.install()   # 补丁常驻；翻不翻由 session_state['ui_lang'] 在每次渲染时决定
 
     history_sidebar(jobs, cur['name'] if cur else None)
@@ -335,6 +336,7 @@ def main() -> None:
         # 注意：set_page_config 只能在本次脚本运行里调用一次；走历史分支时由我们调，
         # 走上游 main() 时由上游调。
         st.set_page_config(page_title=f'AlphaFold 3 · {cur["name"]}', page_icon='🧬', layout='wide')
+        main_view.render_theme_marker()
         render_job(cur['path'])
         return
 

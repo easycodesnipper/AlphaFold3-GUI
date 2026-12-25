@@ -39,7 +39,8 @@ _CSS = """
 <style>
 :root{
   --af-bg:#f3f6fb;--af-card:#ffffff;--af-line:#e5eaf3;--af-line2:#eef2f8;
-  --af-ink:#0f172a;--af-ink2:#334155;--af-mut:#64748b;--af-accent:#2563eb;
+  --af-ink:#0f172a;--af-ink2:#334155;--af-ink-2:#334155;--af-mut:#64748b;--af-accent:#2563eb;
+  --af-surface:#ffffff;--af-surface-2:#f7faff;--af-ring:rgba(37,99,235,.18);--af-rank-best:#eff6ff;
 }
 [data-testid="stAppViewContainer"]{background:var(--af-bg)}
 /* 工具栏（Deploy / ⋮ 菜单）默认隐藏；但侧栏收起时「展开侧栏」按钮就在 stToolbar 里，
@@ -48,7 +49,7 @@ _CSS = """
 [data-testid="stToolbarActions"],[data-testid="stMainMenu"]{display:none!important}
 footer{display:none!important}
 .block-container{padding-top:1.0rem!important;padding-bottom:2.6rem!important;max-width:1400px!important}
-[data-testid="stSidebar"]{background:#fff;border-right:1px solid var(--af-line)}
+[data-testid="stSidebar"]{background:var(--af-surface);border-right:1px solid var(--af-line)}
 [data-testid="stSidebar"] .block-container{padding-top:1.1rem!important}
 /* Streamlit bordered container -> 卡片 */
 [data-testid="stVerticalBlockBorderWrapper"]{
@@ -63,7 +64,7 @@ footer{display:none!important}
 [data-testid="stColumn"] [data-testid="stVerticalBlockBorderWrapper"]{height:100%}
 [data-testid="stVerticalBlockBorderWrapper"] [data-testid="stElementContainer"]{margin-bottom:.2rem!important}
 .stDownloadButton button{border-radius:11px!important;border:1px solid var(--af-line)!important;
-  background:#fff!important;color:var(--af-ink)!important;font-weight:650!important;
+  background:var(--af-surface)!important;color:var(--af-ink)!important;font-weight:650!important;
   min-height:42px!important;justify-content:center!important}
 .stDownloadButton button:hover{border-color:var(--af-accent)!important;color:var(--af-accent)!important}
 
@@ -85,7 +86,7 @@ footer{display:none!important}
 
 /* KPI */
 .af-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:0 0 12px}
-.af-kpi{position:relative;background:#fff;border:1px solid var(--af-line);border-radius:15px;padding:13px 14px 11px;
+.af-kpi{position:relative;background:var(--af-surface);border:1px solid var(--af-line);border-radius:15px;padding:13px 14px 11px;
   box-shadow:0 1px 2px rgba(15,23,42,.05)}
 .af-kpi::before{content:"";position:absolute;left:14px;right:14px;top:-1px;height:3px;border-radius:3px;background:var(--c,#cbd5e1)}
 .af-kpi .lab{font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--af-mut);cursor:help}
@@ -101,8 +102,8 @@ _CSS += """
 <style>
 /* 卡片内小标题 */
 .af-sec{display:flex;align-items:baseline;gap:9px;margin:1px 0 8px}
-.af-sec .t{font-size:14.5px;font-weight:700;color:#0f172a}
-.af-sec .s{font-size:12px;color:#64748b}
+.af-sec .t{font-size:14.5px;font-weight:700;color:var(--af-ink)}
+.af-sec .s{font-size:12px;color:var(--af-mut)}
 
 /* 3D 画布 + 浮层图例 */
 .af-view{position:relative;border-radius:14px;overflow:hidden;background:#0a1020}
@@ -113,8 +114,8 @@ _CSS += """
 
 /* PAE / pLDDT 统计小条 */
 .af-stats{display:flex;flex-wrap:wrap;gap:20px;margin:6px 2px 0}
-.af-stat .k{font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:#64748b}
-.af-stat .v{font-size:15px;font-weight:700;color:#0f172a;font-variant-numeric:tabular-nums}
+.af-stat .k{font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--af-mut)}
+.af-stat .v{font-size:15px;font-weight:700;color:var(--af-ink);font-variant-numeric:tabular-nums}
 
 /* 低置信 chips */
 .af-lowchips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 6px}
@@ -123,12 +124,43 @@ _CSS += """
 
 /* 采样排序：名次徽章 + 分数条 */
 .af-rank{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;
-  font-size:11px;font-weight:700;background:#eef2f8;color:#475569}
+  font-size:11px;font-weight:700;background:var(--af-line2);color:var(--af-mut)}
 .af-rank.p1{background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#3b2400}
 .af-rank.p2{background:linear-gradient(135deg,#e2e8f0,#cbd5e1);color:#334155}
 .af-rank.p3{background:linear-gradient(135deg,#fcd9b6,#f1b183);color:#5b2d00}
 .af-bar{display:inline-block;height:6px;border-radius:3px;background:linear-gradient(90deg,#93c5fd,#2563eb);
   vertical-align:middle;margin-right:7px}
+</style>
+"""
+
+_CSS += """
+<style>
+/* ---- 深色主题（body:has(.af-theme-dark)，标记由 webui 在结果页渲染） ---- */
+body:has(.af-theme-dark){
+  --af-bg:#0b1220;--af-card:#111b2d;--af-line:#1e2c44;--af-line2:#16233a;
+  --af-ink:#e6edf7;--af-ink2:#c7d3e3;--af-ink-2:#c7d3e3;--af-mut:#8fa3bd;--af-accent:#38bdf8;
+  --af-surface:#111b2d;--af-surface-2:#0e1727;--af-ring:rgba(56,189,248,.22);--af-rank-best:#12233d;
+}
+body:has(.af-theme-dark) [data-testid="stSidebar"]{background:#111b2d!important;border-right-color:#1e2c44!important}
+body:has(.af-theme-dark) [data-testid="stVerticalBlockBorderWrapper"]{
+  box-shadow:0 1px 2px rgba(0,0,0,.4),0 20px 40px -28px rgba(0,0,0,.85)}
+body:has(.af-theme-dark) .af-kpi{box-shadow:0 1px 2px rgba(0,0,0,.4)}
+body:has(.af-theme-dark) .af-kpi.ok .val{color:#60a5fa}
+body:has(.af-theme-dark) .af-kpi.good .val{color:#22d3ee}
+body:has(.af-theme-dark) .af-kpi.warn .val{color:#fbbf24}
+body:has(.af-theme-dark) .af-kpi.bad .val{color:#f87171}
+body:has(.af-theme-dark) .af-lowchip{background:rgba(251,191,36,.16);color:#fcd34d}
+body:has(.af-theme-dark) .af-hero{box-shadow:0 22px 48px -26px rgba(0,0,0,.9)}
+body:has(.af-theme-dark) [data-testid="stSidebar"] .af-hist{background:#111c2e!important;border-color:#1e2c44!important}
+body:has(.af-theme-dark) [data-testid="stSidebar"] .af-hist:hover{background:#13233a!important;border-color:#38bdf8!important}
+body:has(.af-theme-dark) [data-testid="stSidebar"] .af-hist.active{background:#12233d!important;border-color:#38bdf8!important}
+body:has(.af-theme-dark) [data-testid="stSidebar"] .stButton>button{background:#111c2e!important;
+  border-color:#1e2c44!important;color:#e6edf7!important}
+body:has(.af-theme-dark) [data-testid="stSidebar"] .stButton>button:hover{border-color:#38bdf8!important;color:#38bdf8!important}
+body:has(.af-theme-dark) [data-testid="stAlertContainer"]{background:transparent!important}
+body:has(.af-theme-dark) [data-testid="stAlert"]{background:#0e1727!important;border-color:#1e2c44!important}
+body:has(.af-theme-dark) [data-testid="stAlert"] p, body:has(.af-theme-dark) [data-testid="stAlert"] span{color:#c7d3e3!important}
+body:has(.af-theme-dark) [data-testid="stExpander"] summary p, body:has(.af-theme-dark) [data-testid="stExpander"] summary span{color:#e6edf7!important}
 </style>
 """
 
@@ -216,6 +248,9 @@ _PAE_SCALE = [[0.0, '#0b2e4a'], [0.25, '#0e6b8f'], [0.55, '#6cc4d8'],
 
 
 def _pae_figure(pae_matrix, token_chain_ids, height: int = 430):
+    from afusion.main_view import is_dark
+    _ink = '#94a3b8' if is_dark() else '#475569'
+    _axis = '#334155' if is_dark() else '#cbd5e1'
     fig = px.imshow(pae_matrix, color_continuous_scale=_PAE_SCALE,
                     labels=dict(x='', y='', color='PAE (Å)'), zmin=0.0, zmax=31.75)
     if token_chain_ids:
@@ -230,16 +265,20 @@ def _pae_figure(pae_matrix, token_chain_ids, height: int = 430):
     fig.update_layout(
         height=height, margin=dict(l=4, r=2, t=2, b=4),
         paper_bgcolor='rgba(0,0,0,0)', plot_bgcolor='rgba(0,0,0,0)',
-        font=dict(family=_FONT, size=11, color='#475569'),
+        font=dict(family=_FONT, size=11, color=_ink),
         coloraxis_colorbar=dict(thickness=10, len=0.82, outlinewidth=0, ticks='outside',
-                                title=dict(text='Å', side='top'), tickfont=dict(size=10)),
+                                title=dict(text='Å', side='top'),
+                                tickfont=dict(size=10, color=_ink)),
     )
-    fig.update_xaxes(showgrid=False, zeroline=False, linecolor='#cbd5e1', ticks='outside')
-    fig.update_yaxes(showgrid=False, zeroline=False, linecolor='#cbd5e1', ticks='outside')
+    fig.update_xaxes(showgrid=False, zeroline=False, linecolor=_axis, ticks='outside')
+    fig.update_yaxes(showgrid=False, zeroline=False, linecolor=_axis, ticks='outside')
     return fig
 
 
 def _plddt_figure(xs: list, ys: list, height: int = 230):
+    from afusion.main_view import is_dark
+    _ink = '#94a3b8' if is_dark() else '#475569'
+    _axis = '#334155' if is_dark() else '#e2e8f0'
     fig = go.Figure()
     for y0, y1, col in ((0, 50, 'rgba(239,130,30,.10)'), (50, 70, 'rgba(246,237,18,.10)'),
                         (70, 90, 'rgba(16,207,241,.07)')):
@@ -252,12 +291,12 @@ def _plddt_figure(xs: list, ys: list, height: int = 230):
     fig.update_layout(
         height=height, margin=dict(l=6, r=6, t=6, b=4), showlegend=False,
         paper_bgcolor='rgba(0,0,0,0)', plot_bgcolor='rgba(0,0,0,0)', bargap=0.18,
-        font=dict(family=_FONT, size=11, color='#475569'),
+        font=dict(family=_FONT, size=11, color=_ink),
     )
-    fig.update_xaxes(showgrid=False, zeroline=False, linecolor='#e2e8f0', ticks='outside',
+    fig.update_xaxes(showgrid=False, zeroline=False, linecolor=_axis, ticks='outside',
                      tickfont=dict(size=10), nticks=14)
     fig.update_yaxes(range=[0, 100], tickvals=[0, 50, 70, 90, 100], showgrid=False, zeroline=False,
-                     linecolor='#e2e8f0', ticks='outside', tickfont=dict(size=10))
+                     linecolor=_axis, ticks='outside', tickfont=dict(size=10))
     return fig
 
 
@@ -347,7 +386,7 @@ def _ranking_html(rows: list[dict]) -> str:
     for i, r in enumerate(rows[:10], start=1):
         v = val(r)
         cls = f' p{i}' if i <= 3 else ''
-        best = ' style="background:#eff6ff"' if i == 1 else ''
+        best = ' style="background:var(--af-rank-best)"' if i == 1 else ''
         body += (
             f'<tr{best}><td><span class="af-rank{cls}">{i}</span></td>'
             f'<td class="num">{_esc(r.get("seed", ""))}</td>'
@@ -485,7 +524,7 @@ def render_job(job_dir: pathlib.Path) -> None:
                     f'<span class="af-lowchip" title="{html.escape(f"{r[3]}{r[1]} · pLDDT {r[2]:.1f}", quote=True)}">'
                     f'{_esc(r[3])}{r[1]} <b>{r[2]:.0f}</b></span>' for r in lows[:40])
                 st.markdown(
-                    f'<div style="font-size:12px;color:#64748b">'
+                    f'<div style="font-size:12px;color:var(--af-mut)">'
                     f'{_t("Low-confidence residues (pLDDT < 70):", "低置信残基（pLDDT < 70）")}</div>'
                     f'<div class="af-lowchips">{chips_low}</div>', unsafe_allow_html=True)
 

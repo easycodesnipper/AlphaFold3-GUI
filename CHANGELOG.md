@@ -2,6 +2,20 @@
 
 > Fork of [Hanziwww/AlphaFold3-GUI](https://github.com/Hanziwww/AlphaFold3-GUI)
 
+## [1.2.7] - 2026-12-25
+
+### Fixed
+- **「← 返回新建任务」不再新开标签页**：Streamlit 的 markdown 会给没写 `target` 的 `<a>` 自动补
+  `target="_blank"`；返回链接补上 `target="_self"`（历史任务链接原本就有）
+- **深色主题对结果页也生效**：
+  - `webui.py`：`📂 历史任务` 页也渲染 `.af-theme-dark` 标记，侧栏「🎨 主题」在结果页也显示
+  - `result_view.py`：`:root` 补 `--af-surface/--af-surface-2/--af-ring/--af-rank-best` 等变量并
+    把硬编码的 `#fff`/`#0f172a` 改成变量；新增 `body:has(.af-theme-dark)` 深色覆盖（背景/卡片/
+    KPI 数值色/低置信 chips/侧栏历史项与按钮/提示条）；PAE 与 pLDDT 两张 plotly 图的
+    字体/坐标轴颜色随主题切换
+  - `summary_tables.py`：表格/定义列表深色样式；小节标题改用 `.af-sect` 类（原来内联颜色在
+    深色下看不清）
+
 ## [1.2.6] - 2026-12-25
 
 ### Changed

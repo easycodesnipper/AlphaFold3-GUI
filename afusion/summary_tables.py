@@ -90,6 +90,11 @@ DOCS: dict[str, tuple[tuple[str, str, str], tuple[str, str, str]]] = {
 _CSS = (
     '<style>'
     '/* 统一的数据表格组件：等宽 + 外框 + 表头底色 + 斑马纹 + hover */'
+    '.af-sect{display:flex;align-items:baseline;gap:10px;margin:10px 0 4px 0}'
+    '.af-sect .t{font-size:13px;font-weight:700;color:#0f172a}'
+    '.af-sect .s{font-size:11px;color:#64748b}'
+    'body:has(.af-theme-dark) .af-sect .t{color:#e6edf7}'
+    'body:has(.af-theme-dark) .af-sect .s{color:#8fa3bd}'
     'table.af3t{width:100%;border-collapse:separate;border-spacing:0;font-size:13px;'
     'border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;background:#fff}'
     'table.af3t thead th{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#475569;'
@@ -110,6 +115,17 @@ _CSS = (
     '.af-mrow:nth-child(even) .n,.af-mrow:nth-child(even) .v{background:#f5f8fd}'
     '.af-mrow:hover .n,.af-mrow:hover .v{background:#e9f2ff}'
     '.af-mrow:last-child .n,.af-mrow:last-child .v{border-bottom:0}'
+    '/* 深色主题（body:has(.af-theme-dark)） */'
+    'body:has(.af-theme-dark) table.af3t{background:#111b2d;border-color:#1e2c44}'
+    'body:has(.af-theme-dark) table.af3t thead th{background:#0e1727;color:#a9bbd4;border-bottom-color:#1e2c44}'
+    'body:has(.af-theme-dark) table.af3t td{color:#c7d3e3;border-bottom-color:#16233a}'
+    'body:has(.af-theme-dark) table.af3t tbody tr:nth-child(even) td{background:#0e1727}'
+    'body:has(.af-theme-dark) table.af3t tbody tr:hover td{background:#13233a}'
+    'body:has(.af-theme-dark) .af-mlist{background:#111b2d;border-color:#1e2c44}'
+    'body:has(.af-theme-dark) .af-mrow .n{color:#c7d3e3;border-bottom-color:#16233a}'
+    'body:has(.af-theme-dark) .af-mrow .v{color:#e6edf7}'
+    'body:has(.af-theme-dark) .af-mrow:nth-child(even) .n,body:has(.af-theme-dark) .af-mrow:nth-child(even) .v{background:#0e1727}'
+    'body:has(.af-theme-dark) .af-mrow:hover .n,body:has(.af-theme-dark) .af-mrow:hover .v{background:#13233a}'
     '</style>'
 )
 
@@ -151,9 +167,9 @@ def display_summary_data(summary_data: dict, chain_ids: list) -> None:
     def sec(title_en: str, title_zh: str, sub_en: str = '', sub_zh: str = '') -> None:
         sub = (sub_zh if zh else sub_en)
         st.markdown(
-            f'<div style="display:flex;align-items:baseline;gap:10px;margin:10px 0 4px 0">'
-            f'<span style="font-size:13px;font-weight:700;color:#0f172a">{title_zh if zh else title_en}</span>'
-            + (f'<span style="font-size:11px;color:#64748b">{sub}</span>' if sub else '')
+            f'<div class="af-sect">'
+            f'<span class="t">{title_zh if zh else title_en}</span>'
+            + (f'<span class="s">{sub}</span>' if sub else '')
             + '</div>',
             unsafe_allow_html=True)
 
