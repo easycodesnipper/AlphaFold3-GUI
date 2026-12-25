@@ -2,6 +2,13 @@
 
 > Fork of [Hanziwww/AlphaFold3-GUI](https://github.com/Hanziwww/AlphaFold3-GUI)
 
+## [1.2.4] - 2026-12-25
+
+### Changed
+- 语言 URL 参数改用短代码：`?lang=zh` / `?lang=en`（之前是 `?lang=%E4%B8%AD%E6%96%87` / `?lang=English`，
+  把界面标签直接塞进了 URL）。session_state 里仍存显示用标签（`afusion.i18n._zh_enabled` 依赖它）；
+  旧链接 `?lang=中文` / `?lang=English` 仍能打开，只是会被规范化成 `zh`/`en`。
+
 ## [1.2.3] - 2026-12-24
 
 ### Added

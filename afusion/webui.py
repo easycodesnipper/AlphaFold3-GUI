@@ -41,6 +41,10 @@ JOB_DIR_KEY = 'history_job'
 LANG_KEY = 'ui_lang'
 LANG_ZH = '中文'
 LANG_EN = 'English'
+# URL 里用短代码（?lang=zh / ?lang=en）；session_state 里仍存显示用标签
+# （afusion.i18n._zh_enabled 依赖 'ui_lang' == '中文'）。旧链接 ?lang=中文/English 仍兼容。
+LANG_CODE = {LANG_ZH: 'zh', LANG_EN: 'en'}
+LANG_BY_CODE = {'zh': LANG_ZH, 'en': LANG_EN, LANG_ZH: LANG_ZH, LANG_EN: LANG_EN}
 CONFIRM_DEL_KEY = 'history_confirm_del'
 
 
@@ -184,7 +188,7 @@ _SIDEBAR_CSS = (
 
 
 def _lang_query() -> dict:
-    return {'lang': st.session_state.get(LANG_KEY, LANG_ZH)}
+    return {'lang': LANG_CODE.get(st.session_state.get(LANG_KEY, LANG_ZH), 'zh')}
 
 
 def _href(**kw) -> str:
@@ -264,10 +268,11 @@ def history_sidebar(jobs: list[dict], current_name: str | None = None) -> None:
 
 
 def main() -> None:
-    # 语言：可从 URL ?lang=English 带入（点了历史任务链接是整页跳转，session 会重置）
+    # 语言：可从 URL ?lang=zh|en 带入（点了历史任务链接是整页跳转，session 会重置）；
+    # 兼容旧链接 ?lang=中文 / ?lang=English
     q_lang = st.query_params.get('lang')
-    if LANG_KEY not in st.session_state and q_lang in (LANG_ZH, LANG_EN):
-        st.session_state[LANG_KEY] = q_lang
+    if LANG_KEY not in st.session_state and q_lang in LANG_BY_CODE:
+        st.session_state[LANG_KEY] = LANG_BY_CODE[q_lang]
 
     with st.sidebar:
         st.markdown(
@@ -293,9 +298,9 @@ def main() -> None:
             key=LANG_KEY,
             label_visibility='collapsed',
         )
-        chosen_lang = st.session_state.get(LANG_KEY, LANG_ZH)
-        if st.query_params.get('lang') != chosen_lang:
-            st.query_params['lang'] = chosen_lang
+        chosen_lang_code = LANG_CODE.get(st.session_state.get(LANG_KEY, LANG_ZH), 'zh')
+        if st.query_params.get('lang') != chosen_lang_code:
+            st.query_params['lang'] = chosen_lang_code
     i18n.install()   # 补丁常驻；翻不翻由 session_state['ui_lang'] 在每次渲染时决定
 
     root = output_root()
