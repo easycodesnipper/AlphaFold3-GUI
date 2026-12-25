@@ -2,6 +2,11 @@
 
 > Fork of [Hanziwww/AlphaFold3-GUI](https://github.com/Hanziwww/AlphaFold3-GUI)
 
+## [1.2.9] - 2026-12-25
+
+### Changed
+- 「🧪 示例模板」下拉从「📄 序列」标题右侧改为**通栏一行、放在该标题上方**（说明卡片仍在标题下方）
+
 ## [1.2.8] - 2026-12-25
 
 ### Changed

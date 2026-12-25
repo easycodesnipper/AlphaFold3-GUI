@@ -2,7 +2,7 @@ from setuptools import setup, find_packages
 
 setup(
     name='afusion',
-    version='1.2.8',
+    version='1.2.9',
     author='Han Wang',
     author_email='marspenman@gmail.com',
     description='AFusion: AlphaFold 3 GUI & Toolkit with Visualization',

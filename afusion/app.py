@@ -144,11 +144,9 @@ def main():
         logger.info(f"Model seeds list: {model_seeds_list}")
 
     st.markdown('<div id="sequences"></div>', unsafe_allow_html=True)
-    _seq_hdr, _seq_pick = st.columns([1.45, 1.55], vertical_alignment='bottom')
-    with _seq_hdr:
-        st.header("📄 Sequences")
-    with _seq_pick:
-        examples_ui.render_picker_control()
+    # 示例模板：通栏一行，放在「📄 序列」标题上方（选中即自动填表）
+    examples_ui.render_picker_control()
+    st.header("📄 Sequences")
     examples_ui.render_info_card()
     sequences = []
     num_entities = st.number_input("Number of Entities", min_value=1, step=1, value=1, key="num_entities", help="Select the number of entities you want to add.")
