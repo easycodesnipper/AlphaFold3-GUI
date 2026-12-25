@@ -243,15 +243,15 @@ def history_sidebar(jobs: list[dict], current_name: str | None = None) -> None:
     lang_q = _lang_query()
     with st.sidebar:
         st.markdown('---')
-        st.markdown(f'<div class="af-hist-h">{L("📂 History", "📂 历史任务")}</div>',
-                    unsafe_allow_html=True)
-        # 「← 返回新建任务」放在历史任务上方（列表太长时不用滚到底），做成按钮样式
+        # 「← 返回新建任务」放在「历史任务」标题上方（列表太长时不用滚到底），做成按钮样式
         if current_name:
             st.markdown(
                 f'<a class="af-back" href="{_href(**lang_q)}" target="_self">'
                 f'<span style="font-size:14px;line-height:1">←</span>'
                 f'<span>{L("New job", "返回新建任务")}</span></a>',
                 unsafe_allow_html=True)
+        st.markdown(f'<div class="af-hist-h">{L("📂 History", "📂 历史任务")}</div>',
+                    unsafe_allow_html=True)
         if not jobs:
             st.caption(L('No jobs yet', '还没有跑过的任务'))
             return

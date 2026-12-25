@@ -2,6 +2,11 @@
 
 > Fork of [Hanziwww/AlphaFold3-GUI](https://github.com/Hanziwww/AlphaFold3-GUI)
 
+## [1.2.8] - 2026-12-25
+
+### Changed
+- 侧栏「← 返回新建任务」移到 **「📂 历史任务」标题上方**（顺序：返回按钮 → 历史任务标题 → 筛选框 → 任务列表）
+
 ## [1.2.7] - 2026-12-25
 
 ### Fixed
