@@ -15,9 +15,11 @@ def collect_protein_sequence_data(i):
             st.markdown(f"**Modification {j+1}**")
             mod_col1, mod_col2 = st.columns(2)
             with mod_col1:
-                mod_type = st.text_input(f"Modification Type (ptmType)", key=f"mod_type_{i}_{j}")
+                mod_type = st.text_input(f"Modification Type (ptmType)", key=f"mod_type_{i}_{j}",
+                                         help="PDB CCD code of the modified residue, e.g. SEP = phosphoserine, TPO = phosphothreonine, PTR = phosphotyrosine.")
             with mod_col2:
-                mod_position = st.number_input(f"Modification Position (ptmPosition)", min_value=1, step=1, key=f"mod_position_{i}_{j}")
+                mod_position = st.number_input(f"Modification Position (ptmPosition)", min_value=1, step=1, key=f"mod_position_{i}_{j}",
+                                               help="Position of the modified residue in the sequence (1-based).")
             modifications_list.append({"ptmType": mod_type, "ptmPosition": mod_position})
             logger.debug(f"Added modification: {modifications_list[-1]}")
 
@@ -101,9 +103,11 @@ def collect_rna_sequence_data(i):
             st.markdown(f"**Modification {j+1}**")
             mod_col1, mod_col2 = st.columns(2)
             with mod_col1:
-                mod_type = st.text_input(f"Modification Type (modificationType)", key=f"mod_type_{i}_{j}")
+                mod_type = st.text_input(f"Modification Type (modificationType)", key=f"mod_type_{i}_{j}",
+                                         help="PDB CCD code of the modified nucleotide, e.g. PSU = pseudouridine, 5MC = 5-methylcytidine, 5CM = 5-methylcytosine, OMG = 2'-O-methylguanosine.")
             with mod_col2:
-                mod_position = st.number_input(f"Modification Position (basePosition)", min_value=1, step=1, key=f"mod_position_{i}_{j}")
+                mod_position = st.number_input(f"Modification Position (basePosition)", min_value=1, step=1, key=f"mod_position_{i}_{j}",
+                                               help="Position of the modified nucleotide in the sequence (1-based).")
             modifications_list.append({"modificationType": mod_type, "basePosition": mod_position})
             logger.debug(f"Added modification: {modifications_list[-1]}")
 
@@ -143,9 +147,11 @@ def collect_dna_sequence_data(i):
             st.markdown(f"**Modification {j+1}**")
             mod_col1, mod_col2 = st.columns(2)
             with mod_col1:
-                mod_type = st.text_input(f"Modification Type (modificationType)", key=f"mod_type_{i}_{j}")
+                mod_type = st.text_input(f"Modification Type (modificationType)", key=f"mod_type_{i}_{j}",
+                                         help="PDB CCD code of the modified nucleotide, e.g. PSU = pseudouridine, 5MC = 5-methylcytidine, 5CM = 5-methylcytosine, OMG = 2'-O-methylguanosine.")
             with mod_col2:
-                mod_position = st.number_input(f"Modification Position (basePosition)", min_value=1, step=1, key=f"mod_position_{i}_{j}")
+                mod_position = st.number_input(f"Modification Position (basePosition)", min_value=1, step=1, key=f"mod_position_{i}_{j}",
+                                               help="Position of the modified nucleotide in the sequence (1-based).")
             modifications_list.append({"modificationType": mod_type, "basePosition": mod_position})
             logger.debug(f"Added modification: {modifications_list[-1]}")
 
@@ -158,8 +164,10 @@ def collect_dna_sequence_data(i):
     return dna_entry
 
 def collect_ligand_sequence_data(i):
-    ccd_codes = st.text_input(f"CCD Codes (comma-separated)", key=f"ccd_codes_{i}", help="Provide CCD Codes, separated by commas. Ions can be specified as ligands with ccdCodes (e.g., MG).")
-    smiles = st.text_input(f"SMILES String", key=f"smiles_{i}", help="Provide SMILES string of the ligand.")
+    ccd_codes = st.text_input(f"CCD Codes (comma-separated)", key=f"ccd_codes_{i}",
+                               help="PDB CCD code(s), comma separated. Ions are ligands too (CA = calcium, MG = magnesium, ZN = zinc, CL = chloride). Examples: TAC = tetracycline, MOV = sotorasib, NAG = N-acetylglucosamine, ATP = adenosine triphosphate, HEM = heme. Use either CCD Codes or SMILES, not both.")
+    smiles = st.text_input(f"SMILES String", key=f"smiles_{i}",
+                           help="SMILES string of the ligand, e.g. biotin OC(=O)CCCC[C@@H]1SC[C@@H]2NC(=O)N[C@H]12. Use either CCD Codes or SMILES, not both.")
     if ccd_codes and smiles:
         st.error("Please provide only one of CCD Codes or SMILES String.")
         logger.error("Ligand provided both CCD Codes and SMILES String.")

@@ -2,7 +2,7 @@ from setuptools import setup, find_packages
 
 setup(
     name='afusion',
-    version='1.2.4',
+    version='1.2.5',
     author='Han Wang',
     author_email='marspenman@gmail.com',
     description='AFusion: AlphaFold 3 GUI & Toolkit with Visualization',
@@ -11,6 +11,7 @@ setup(
     url='https://github.com/Hanziwww/AlphaFold3-GUI',
     packages=find_packages(include=['afusion', 'afusion.*']),
     include_package_data=True,
+    package_data={'afusion': ['examples/*.json']},   # 内置示例模板（examples_ui.py 用）
     install_requires=[
         'streamlit',
         'pandas',

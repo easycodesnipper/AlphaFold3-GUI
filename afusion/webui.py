@@ -24,6 +24,7 @@ from urllib.parse import quote
 import streamlit as st
 import streamlit.components.v1 as components
 
+from afusion import examples_ui
 from afusion import i18n
 from afusion import result_view
 from afusion.utils import compress_output_folder
@@ -316,6 +317,9 @@ def main() -> None:
         return
 
     import afusion.app as afusion_app
+
+    # 表单顶部：示例模板选择器（选中即自动填好下面的表单），面向第一次用 AF3 的人
+    examples_ui.render_example_picker()
 
     afusion_app.main()
 

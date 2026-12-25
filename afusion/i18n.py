@@ -91,12 +91,30 @@ ZH: dict[str, str] = {
     'Modification Position (ptmPosition)': '修饰位置 ptmPosition',
     'Modification Type (modificationType)': '修饰类型 modificationType',
     'Modification Position (basePosition)': '修饰位置 basePosition',
+    'PDB CCD code of the modified residue, e.g. SEP = phosphoserine, TPO = phosphothreonine, '
+    'PTR = phosphotyrosine.':
+        '修饰残基的 PDB CCD 代码：SEP=磷酸丝氨酸、TPO=磷酸苏氨酸、PTR=磷酸酪氨酸 等',
+    'Position of the modified residue in the sequence (1-based).':
+        '被修饰的残基在第几位（从 1 开始）',
+    'PDB CCD code of the modified nucleotide, e.g. PSU = pseudouridine, 5MC = 5-methylcytidine, '
+    "5CM = 5-methylcytosine, OMG = 2'-O-methylguanosine.":
+        "修饰碱基的 PDB CCD 代码：PSU=假尿苷、5MC=5-甲基胞苷、5CM=5-甲基胞嘧啶、OMG=2'-O-甲基鸟苷 等",
+    'Position of the modified nucleotide in the sequence (1-based).':
+        '被修饰的碱基在第几位（从 1 开始）',
     # 配体
     'CCD Codes (comma-separated)': 'CCD 代码（逗号分隔）',
-    'Provide CCD Codes, separated by commas. Ions can be specified as ligands with ccdCodes (e.g., MG).':
-        '配体的 CCD 代码，逗号分隔；离子也按配体写法填（如 MG、ZN、CL）',
+    'PDB CCD code(s), comma separated. Ions are ligands too (CA = calcium, MG = magnesium, '
+    'ZN = zinc, CL = chloride). Examples: TAC = tetracycline, MOV = sotorasib, '
+    'NAG = N-acetylglucosamine, ATP = adenosine triphosphate, HEM = heme. '
+    'Use either CCD Codes or SMILES, not both.':
+        'PDB CCD 代码，逗号分隔。离子也按配体填（CA=钙离子、MG=镁离子、ZN=锌离子、CL=氯离子）；'
+        '例子：TAC=四环素、MOV=索托拉西布、NAG=N-乙酰葡糖胺、ATP=三磷酸腺苷、HEM=血红素。'
+        'CCD 代码和 SMILES 二选一，别同时填',
     'SMILES String': 'SMILES 字符串',
-    'Provide SMILES string of the ligand.': '配体的 SMILES（与 CCD 代码二选一）',
+    'SMILES string of the ligand, e.g. biotin '
+    'OC(=O)CCCC[C@@H]1SC[C@@H]2NC(=O)N[C@H]12. Use either CCD Codes or SMILES, not both.':
+        '配体的 SMILES（例：生物素 OC(=O)CCCC[C@@H]1SC[C@@H]2NC(=O)N[C@H]12）；'
+        '与 CCD 代码二选一，别同时填',
     'Please provide only one of CCD Codes or SMILES String.': 'CCD 代码和 SMILES 只能填一个',
     'Ligand requires either CCD Codes or SMILES String.': '配体必须填 CCD 代码或 SMILES 之一',
     'Ligand missing CCD Codes or SMILES String.': '配体既没有 CCD 代码也没有 SMILES',

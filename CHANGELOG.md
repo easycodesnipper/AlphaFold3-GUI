@@ -2,6 +2,20 @@
 
 > Fork of [Hanziwww/AlphaFold3-GUI](https://github.com/Hanziwww/AlphaFold3-GUI)
 
+## [1.2.5] - 2026-12-25
+
+### Added
+- **内置示例模板（面向第一次用 AlphaFold 3 的人）**：`afusion/examples/*.json`（13 个，来自上游
+  `alphafold3/examples`，Apache-2.0）+ `afusion/examples_ui.py`
+  - 新任务表单顶部一个「🧪 示例模板」下拉：选一个 → 下面整张表单（任务名 / seeds / 实体数量 /
+    类型 / 拷贝数 / 序列 / 修饰 / 配体 / 共价键）**自动填好**，直接点 Run 即可；旁边有「↺ 重新填入」
+  - 每个示例带**中文 / 英文讲解**：它演示什么、填表要点、以及涉及的 **CCD 代码全称**
+    （TAC = tetracycline 四环素、MOV = sotorasib 索托拉西布、5CM = 5-methylcytosine 5-甲基胞嘧啶 …）
+  - 表单字段的 `help` 补全：CCD 代码（含 CA/MG/ZN/CL 与 TAC/MOV/NAG/ATP/HEM 例子）、SMILES、
+    `ptmType`（SEP/TPO/PTR）、`modificationType`（PSU/5MC/5CM/OMG）等，含中文翻译
+  - 为了让示例能写回表单：`app.py` 的 `job_name` / `model_seeds` / `num_entities` / `add_bonds` /
+    `user_ccd` 补上了 widget `key`（值写入走 `on_change` 回调，不触发 Streamlit 警告）
+
 ## [1.2.4] - 2026-12-25
 
 ### Changed

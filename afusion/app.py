@@ -169,9 +169,9 @@ def main():
     st.markdown('<div id="job_settings"></div>', unsafe_allow_html=True)
     st.header("📝 Job Settings")
     with st.expander("Configure Job Settings", expanded=True):
-        job_name = st.text_input("Job Name", value="My AlphaFold Job", help="Enter a descriptive name for your job.")
+        job_name = st.text_input("Job Name", value="My AlphaFold Job", key="job_name", help="Enter a descriptive name for your job.")
         logger.info(f"Job name set to: {job_name}")
-        model_seeds = st.text_input("Model Seeds (comma-separated)", value="1,2,3", help="Provide integer seeds separated by commas.")
+        model_seeds = st.text_input("Model Seeds (comma-separated)", value="1,2,3", key="model_seeds", help="Provide integer seeds separated by commas.")
         logger.debug(f"Model seeds input: {model_seeds}")
         model_seeds_list = [int(seed.strip()) for seed in model_seeds.split(",") if seed.strip().isdigit()]
         if not model_seeds_list:
@@ -183,7 +183,7 @@ def main():
     st.markdown('<div id="sequences"></div>', unsafe_allow_html=True)
     st.header("📄 Sequences")
     sequences = []
-    num_entities = st.number_input("Number of Entities", min_value=1, step=1, value=1, help="Select the number of entities you want to add.")
+    num_entities = st.number_input("Number of Entities", min_value=1, step=1, value=1, key="num_entities", help="Select the number of entities you want to add.")
     logger.info(f"Number of entities set to: {num_entities}")
 
     for i in range(int(num_entities)):
@@ -246,7 +246,7 @@ def main():
     st.markdown('<div id="bonded_atom_pairs"></div>', unsafe_allow_html=True)
     st.header("🔗 Bonded Atom Pairs (Optional)")
     bonded_atom_pairs = []
-    add_bonds = st.checkbox("Add Bonded Atom Pairs")
+    add_bonds = st.checkbox("Add Bonded Atom Pairs", key="add_bonds")
     if add_bonds:
         num_bonds = st.number_input("Number of Bonds", min_value=1, step=1, key="num_bonds")
         for b in range(int(num_bonds)):
@@ -258,7 +258,7 @@ def main():
 
     st.markdown('<div id="user_ccd"></div>', unsafe_allow_html=True)
     st.header("🧩 User Provided CCD (Optional)")
-    user_ccd = st.text_area("User CCD (mmCIF format)")
+    user_ccd = st.text_area("User CCD (mmCIF format)", key="user_ccd")
     if user_ccd:
         logger.debug("User provided CCD data.")
 
