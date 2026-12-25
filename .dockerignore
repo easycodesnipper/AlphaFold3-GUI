@@ -1,0 +1,13 @@
+# 构建镜像时不需要的东西（本地 fork 工作区作为 BuildKit 命名上下文时生效）
+.git
+.gitignore
+**/__pycache__
+**/*.pyc
+*.egg-info
+afusion.egg-info
+dist
+build
+docs
+.readthedocs.yaml
+*.log
+.DS_Store
