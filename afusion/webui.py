@@ -24,7 +24,7 @@ from urllib.parse import quote
 import streamlit as st
 import streamlit.components.v1 as components
 
-from afusion import examples_ui
+from afusion import main_view
 from afusion import i18n
 from afusion import result_view
 from afusion.utils import compress_output_folder
@@ -166,18 +166,47 @@ def delete_job(name: str) -> tuple[bool, str]:
 
 _SIDEBAR_CSS = (
     '<style>'
-    '.af-hist-h{display:flex;align-items:baseline;justify-content:space-between;font-size:14px;font-weight:700;color:#0f172a;margin:2px 0 8px}'
-    '.st-key-hist_list{max-height:52vh;overflow-y:auto;padding-right:2px;scrollbar-width:thin}'
+    '.af-brand{display:flex;align-items:center;gap:10px;padding:2px 0 12px}'
+    '.af-brand-badge{width:36px;height:36px;border-radius:12px;display:flex;align-items:center;justify-content:center;'
+    'font-size:18px;line-height:1;color:#fff;background:linear-gradient(135deg,#2563eb,#0ea5e9);'
+    'box-shadow:0 10px 22px -12px rgba(37,99,235,.95)}'
+    '.af-brand-title{font-size:15px;font-weight:780;color:var(--af-ink,#0f172a);line-height:1.2}'
+    '.af-brand-sub{font-size:11px;color:var(--af-mut,#64748b);line-height:1.35}'
+    '.af-hist-h{display:flex;align-items:baseline;justify-content:space-between;font-size:14px;font-weight:700;'
+    'color:var(--af-ink,#0f172a);margin:2px 0 8px}'
+    '.st-key-hist_list{max-height:46vh;overflow-y:auto;padding-right:2px;scrollbar-width:thin}'
     '[data-testid="stSidebar"] .st-key-hist_filter input{border-radius:9px;font-size:12px}'
-    '.af-hist{display:block;padding:8px 10px;border-radius:10px;border:1px solid #e8eef7;'
-    'text-decoration:none!important;color:#0f172a!important;background:#fff;line-height:1.25}'
-    '.af-hist:hover{border-color:#bfd4f2;background:#f7fbff}'
-    '.af-hist.active{border-color:#2563eb;background:#eff6ff}'
+    '.af-hist{display:block;padding:8px 10px;border-radius:10px;border:1px solid var(--af-line,#e8eef7);'
+    'text-decoration:none!important;color:var(--af-ink,#0f172a)!important;background:var(--af-surface,#fff);'
+    'line-height:1.25;transition:border-color .15s ease,background .15s ease,transform .15s ease,box-shadow .15s ease}'
+    '.af-hist:hover{border-color:#bfd4f2;background:var(--af-surface-2,#f7fbff);transform:translateY(-1px);'
+    'box-shadow:0 8px 18px -14px var(--af-ring,rgba(37,99,235,.35))}'
+    '.af-hist.active{border-color:var(--af-accent,#2563eb);background:var(--af-surface-2,#eff6ff);'
+    'box-shadow:0 8px 18px -14px var(--af-ring,rgba(37,99,235,.45))}'
     '.af-hist .n{display:block;font-size:13px;font-weight:650;word-break:break-word}'
-    '.af-hist .m{display:block;font-size:11px;color:#64748b;margin-top:2px}'
-    '.af-back{display:inline-block;margin-top:8px;font-size:12px;color:#2563eb!important;'
-    'text-decoration:none!important}'
-    '.af-back:hover{text-decoration:underline!important}'
+    '.af-hist .m{display:block;font-size:11px;color:var(--af-mut,#64748b);margin-top:2px}'
+    '.af-back{display:flex;align-items:center;gap:7px;padding:9px 12px;margin:2px 0 12px;border-radius:11px;'
+    'border:1px solid var(--af-line,#e5eaf3);'
+    'background:linear-gradient(180deg,var(--af-surface,#fff),var(--af-surface-2,#f7faff));'
+    'color:var(--af-accent,#2563eb)!important;font-size:12.5px;font-weight:680;text-decoration:none!important;'
+    'box-shadow:0 1px 2px rgba(15,23,42,.05);'
+    'transition:border-color .15s ease,box-shadow .15s ease,transform .15s ease,background .15s ease}'
+    '.af-back:hover{border-color:var(--af-accent,#2563eb);transform:translateY(-1px);text-decoration:none!important;'
+    'box-shadow:0 10px 22px -14px var(--af-ring,rgba(37,99,235,.45))}'
+    '.af-back:active{transform:translateY(0) scale(.995)}'
+    '[data-testid="stSidebar"] .stButton>button{width:100%;border-radius:10px;'
+    'border:1px solid var(--af-line,#e5eaf3);background:var(--af-surface,#fff)!important;'
+    'color:var(--af-ink,#0f172a)!important;font-weight:600}'
+    '[data-testid="stSidebar"] .stButton>button:hover{border-color:var(--af-accent,#2563eb);'
+    'color:var(--af-accent,#2563eb)}'
+    '[data-testid="stSidebar"] h5{font-size:12.5px!important;letter-spacing:.02em;'
+    'color:var(--af-mut,#64748b)!important;font-weight:700!important;margin:.2rem 0 .1rem}'
+    '[data-testid="stSidebar"] h2{font-size:13px!important;font-weight:740!important;'
+    'color:var(--af-ink,#0f172a)!important;margin:.35rem 0 .1rem}'
+    '[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] a{color:var(--af-accent,#2563eb)!important;font-size:12.5px}'
+    '[data-testid="stSidebar"] [data-testid="stCaptionContainer"] p{color:var(--af-mut,#64748b)!important;font-size:12px}'
+    '[data-testid="stSidebar"] .stRadio label p{color:var(--af-ink-2,#334155)!important;font-size:13px}'
+    '[data-testid="stSidebar"] hr{margin:14px 0!important;border-color:var(--af-line-2,#eef2f8)!important}'
     '[data-testid="stSidebar"] [data-testid="stHorizontalBlock"]{gap:.2rem!important;align-items:center}'
     '[data-testid="stSidebar"] div[class*="st-key-hdel_"] button{width:26px!important;height:26px!important;min-height:0!important;'
     'padding:0!important;border:none!important;background:transparent!important;'
@@ -214,6 +243,13 @@ def history_sidebar(jobs: list[dict], current_name: str | None = None) -> None:
         st.markdown('---')
         st.markdown(f'<div class="af-hist-h">{L("📂 History", "📂 历史任务")}</div>',
                     unsafe_allow_html=True)
+        # 「← 返回新建任务」放在历史任务上方（列表太长时不用滚到底），做成按钮样式
+        if current_name:
+            st.markdown(
+                f'<a class="af-back" href="{_href(**lang_q)}">'
+                f'<span style="font-size:14px;line-height:1">←</span>'
+                f'<span>{L("New job", "返回新建任务")}</span></a>',
+                unsafe_allow_html=True)
         if not jobs:
             st.caption(L('No jobs yet', '还没有跑过的任务'))
             return
@@ -262,10 +298,6 @@ def history_sidebar(jobs: list[dict], current_name: str | None = None) -> None:
                 st.session_state.pop(CONFIRM_DEL_KEY, None)
                 st.rerun()
 
-        if current_name:
-            st.markdown(
-                f'<a class="af-back" href="{_href(**lang_q)}">← {L("New job", "返回新建任务")}</a>',
-                unsafe_allow_html=True)
 
 
 def main() -> None:
@@ -275,23 +307,12 @@ def main() -> None:
     if LANG_KEY not in st.session_state and q_lang in LANG_BY_CODE:
         st.session_state[LANG_KEY] = LANG_BY_CODE[q_lang]
 
+    root = output_root()
+    jobs = list_jobs(root)
+    cur = job_from_query(jobs)
+
     with st.sidebar:
-        st.markdown(
-            '<div style="display:flex;align-items:center;gap:10px;padding:2px 0 12px 0">'
-            '<div style="width:34px;height:34px;border-radius:11px;display:flex;align-items:center;'
-            'justify-content:center;font-size:18px;background:linear-gradient(135deg,#2563eb,#0ea5e9);'
-            'box-shadow:0 6px 16px -8px rgba(37,99,235,.9)">🧬</div>'
-            '<div><div style="font-size:15px;font-weight:760;color:#0f172a;line-height:1.2">AlphaFold 3</div>'
-            '<div style="font-size:11px;color:#64748b;line-height:1.3">AFusion console</div></div></div>'
-            '<style>'
-            '[data-testid="stSidebar"] .stButton>button{width:100%;border-radius:10px;'
-            'border:1px solid #e5eaf3;background:#fff!important;color:#0f172a!important;font-weight:600}'
-            '[data-testid="stSidebar"] .stButton>button:hover{border-color:#2563eb;color:#2563eb}'
-            '[data-testid="stSidebar"] hr{margin:14px 0;border-color:#eef2f8}'
-            '</style>'
-            + _SIDEBAR_CSS,
-            unsafe_allow_html=True,
-        )
+        st.markdown(main_view.brand_html() + _SIDEBAR_CSS, unsafe_allow_html=True)
         st.markdown('##### 🌐 语言 / Language')
         st.radio(
             '语言 / Language',
@@ -302,11 +323,12 @@ def main() -> None:
         chosen_lang_code = LANG_CODE.get(st.session_state.get(LANG_KEY, LANG_ZH), 'zh')
         if st.query_params.get('lang') != chosen_lang_code:
             st.query_params['lang'] = chosen_lang_code
+        if cur is None:
+            # 主题切换（浅色/深色）——只影响新建任务页；结果页有自己一套视觉
+            st.markdown('##### 🎨 ' + L('Theme', '主题'))
+            main_view.theme_radio()
     i18n.install()   # 补丁常驻；翻不翻由 session_state['ui_lang'] 在每次渲染时决定
 
-    root = output_root()
-    jobs = list_jobs(root)
-    cur = job_from_query(jobs)
     history_sidebar(jobs, cur['name'] if cur else None)
 
     if cur:
@@ -318,8 +340,6 @@ def main() -> None:
 
     import afusion.app as afusion_app
 
-    # 表单顶部：示例模板选择器（选中即自动填好下面的表单），面向第一次用 AF3 的人
-    examples_ui.render_example_picker()
 
     afusion_app.main()
 

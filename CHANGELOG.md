@@ -2,6 +2,21 @@
 
 > Fork of [Hanziwww/AlphaFold3-GUI](https://github.com/Hanziwww/AlphaFold3-GUI)
 
+## [1.2.6] - 2026-12-25
+
+### Changed
+- **新建任务页整体视觉重做**（`afusion/main_view.py`，设计语言与结果页一致）：
+  - 顶部 hero 卡（标题 + 说明 + 环境 chips：引擎/GPU/输出目录/示例数 + 三步上手指引）
+  - 浅色 / 深色**主题切换**（侧栏「🎨 主题」）：深色用 `body:has(.af-theme-dark)` 覆盖 CSS 变量，
+    覆盖底色、卡片、输入框、selectbox、按钮、代码块、提示条与侧栏
+  - 各 section 标题加渐变左侧条；expander 变卡片（圆角/阴影/悬停浮起）；输入框圆角 + 聚焦光环；
+    「Run AlphaFold 3」按钮改 primary 渐变样式；悬停/按压过渡
+  - 去掉上游遗留的 `.css-18e3th9` 老样式与「Welcome to AFusion / install AlphaFold 3」文案（由 hero 取代）
+- **示例模板选择器移到「📄 Sequences」标题右侧**（同一行，底部对齐）；选中示例的说明卡片仍在下面整行显示
+- **「← 返回新建任务」移到「📂 历史任务」标题下方**（任务列表上方，不再滚到底），
+  改成带边框/悬停效果的按钮样式；侧栏品牌块改用 class（支持深色主题换色）
+- 侧栏历史列表 `.af-hist` 加悬停浮起效果；侧栏小标题/导航链接样式统一
+
 ## [1.2.5] - 2026-12-25
 
 ### Added

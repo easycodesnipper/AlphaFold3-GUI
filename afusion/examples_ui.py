@@ -448,8 +448,8 @@ def _render_info(ex: dict, data: dict) -> None:
     st.info('\n'.join(lines))
 
 
-def render_example_picker() -> None:
-    """在新任务表单顶部渲染「示例模板」选择器（选中即自动填下面的表单）。"""
+def render_picker_control() -> str:
+    """只渲染「示例模板」下拉本身（放在「📄 序列」标题右边用）。返回当前选中值。"""
     zh = _zh_enabled()
     options = [NONE_OPTION] + example_ids()
 
@@ -460,26 +460,38 @@ def render_example_picker() -> None:
         return f"{opt} · {ex.get('title_zh' if zh else 'title_en', '')}"
 
     st.selectbox(
-        _L('🧪 Example templates — pick one and the form below is filled automatically:',
-           '🧪 示例模板 —— 选一个，下面的表单自动填好：'),
+        _L('🧪 Example template (auto-fills the form)', '🧪 示例模板（选中自动填表）'),
         options=options,
         format_func=_label,
         key=EXAMPLE_PICK_KEY,
         on_change=_on_pick,
     )
+    return st.session_state.get(EXAMPLE_PICK_KEY, NONE_OPTION)
 
-    sel = st.session_state.get(EXAMPLE_PICK_KEY, NONE_OPTION)
+
+def render_info_card(sel: str | None = None) -> None:
+    """渲染选中示例的说明卡片（中文/英文）+ 「重新填入」按钮。"""
+    if sel is None:
+        sel = st.session_state.get(EXAMPLE_PICK_KEY, NONE_OPTION)
+    if not (sel and sel != NONE_OPTION and sel in _BY_ID):
+        return
+    try:
+        data = load_example(sel)
+    except Exception as exc:  # noqa: BLE001 — 示例坏了不该让整页崩
+        st.warning(f'example load failed / 示例加载失败: {exc}')
+        return
+    _render_info(_BY_ID[sel], data)
+    if st.button(_L('↺ Refill the form from this example', '↺ 重新填入这个示例'),
+                 key='example_refill'):
+        apply_example(sel)
+        st.rerun()
+
+
+def render_example_picker() -> None:
+    """兼容入口：下拉 + 说明卡片一起渲染（未选中时显示一句提示）。"""
+    sel = render_picker_control()
     if sel and sel != NONE_OPTION and sel in _BY_ID:
-        try:
-            data = load_example(sel)
-        except Exception as exc:  # noqa: BLE001 — 示例坏了不该让整页崩
-            st.warning(f'example load failed / 示例加载失败: {exc}')
-            return
-        _render_info(_BY_ID[sel], data)
-        if st.button(_L('↺ Refill the form from this example', '↺ 重新填入这个示例'),
-                     key='example_refill'):
-            apply_example(sel)
-            st.rerun()
+        render_info_card(sel)
     else:
         st.caption(_L('The form below is the original AFusion form — an example only pre-fills it.',
                       '下面的表单与原来的 AFusion 完全一致 —— 示例只是帮你自动填好。'))

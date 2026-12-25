@@ -33,6 +33,7 @@ from afusion.visualization import (
     display_visualization_header,
     visualize_pae,
 )
+from afusion import examples_ui, main_view
 from afusion.summary_tables import display_summary_data
 
 # Configure the logger
@@ -102,46 +103,10 @@ def main():
         initial_sidebar_state="expanded",
     )
 
-    # Custom CSS styling
-    st.markdown("""
-        <style>
-        /* Remove padding */
-        .css-18e3th9 {
-            padding-top: 0rem;
-            padding-bottom: 0rem;
-            padding-left: 1rem;
-            padding-right: 1rem;
-        }
-        /* Header styling */
-        .css-1v3fvcr {
-            font-size: 2rem;
-            color: #2c3e50;
-        }
-        /* Sidebar styling */
-        .css-1d391kg {
-            background-color: #f2f4f5;
-        }
-        /* Button styling */
-        .stButton>button {
-            background-color: #2c3e50;
-            color: white;
-            border-radius: 5px;
-        }
-        /* Scrollbar styling */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #2c3e50;
-            border-radius: 10px;
-        }
-        </style>
-        """, unsafe_allow_html=True)
-
-    # Title and subtitle
-    st.markdown("<h1 style='text-align: center;'>🔬 AFusion: AlphaFold 3 GUI</h1>", unsafe_allow_html=True)
-    st.markdown("<p style='text-align: center; font-size: 16px;'>A convenient GUI for running AlphaFold 3 predictions</p>", unsafe_allow_html=True)
-    st.markdown("<p style='text-align: center; font-size: 14px;'>If this project helps you, please ⭐️ <a href='https://github.com/Hanziwww/AlphaFold3-GUI' target='_blank'>my project</a>!</p>", unsafe_allow_html=True)
+    # 视觉主题：浅/深色变量 + hero + 卡片/输入框/按钮样式（见 afusion/main_view.py）
+    main_view.apply_styles()
+    main_view.render_theme_marker()
+    main_view.render_hero()
 
     #### Sidebar Navigation ####
     with st.sidebar:
@@ -163,8 +128,6 @@ def main():
 
     # Main Content
     st.markdown('<div id="home"></div>', unsafe_allow_html=True)
-    st.markdown("### Welcome to AFusion!")
-    st.markdown("Use this GUI to generate input JSON files and run AlphaFold 3 predictions with ease. Please [install AlphaFold 3](https://github.com/google-deepmind/alphafold3/blob/main/docs/installation.md) before using.")
 
     st.markdown('<div id="job_settings"></div>', unsafe_allow_html=True)
     st.header("📝 Job Settings")
@@ -181,7 +144,12 @@ def main():
         logger.info(f"Model seeds list: {model_seeds_list}")
 
     st.markdown('<div id="sequences"></div>', unsafe_allow_html=True)
-    st.header("📄 Sequences")
+    _seq_hdr, _seq_pick = st.columns([1.45, 1.55], vertical_alignment='bottom')
+    with _seq_hdr:
+        st.header("📄 Sequences")
+    with _seq_pick:
+        examples_ui.render_picker_control()
+    examples_ui.render_info_card()
     sequences = []
     num_entities = st.number_input("Number of Entities", min_value=1, step=1, value=1, key="num_entities", help="Select the number of entities you want to add.")
     logger.info(f"Number of entities set to: {num_entities}")
@@ -335,7 +303,7 @@ def main():
         logger.error(f"Error saving JSON file: {e}")
 
     # Run AlphaFold 3
-    if st.button("Run AlphaFold 3 Now ▶️"):
+    if st.button("Run AlphaFold 3 Now ▶️", type="primary"):
         # Build the Docker command
         docker_command = (
             f"docker run --rm "
